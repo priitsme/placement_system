@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <h2>Edit Drive</h2>
+
+    <div class="card p-4 mt-3">
+
+        <form method="POST">
+
+            <!-- TITLE -->
+            <div class="mb-3">
+                <label class="form-label">Job Title</label>
+                <input type="text" name="title" class="form-control"
+                       value="{{ drive.title }}" required>
+            </div>
+
+            <!-- DESCRIPTION -->
+            <div class="mb-3">
+                <label class="form-label">Description</label>
+                <textarea name="description" class="form-control" rows="4" required>{{ drive.description }}</textarea>
+            </div>
+
+            <!-- ELIGIBILITY -->
+            <div class="mb-3">
+                <label class="form-label">Eligibility Criteria</label>
+                <textarea name="eligibility" class="form-control" rows="3" required>{{ drive.eligibility_criteria }}</textarea>
+            </div>
+
+            <!-- DEADLINE -->
+            <div class="mb-3">
+                <label class="form-label">Deadline</label>
+                <input type="date" name="deadline" class="form-control"
+                       value="{{ drive.deadline }}">
+            </div>
+
+            <!-- BUTTONS -->
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-success">
+                    Update Drive
+                </button>
+
+                <a href="{{ url_for('company.dashboard') }}" class="btn btn-secondary">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

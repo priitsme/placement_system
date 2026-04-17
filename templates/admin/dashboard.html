@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">Admin Dashboard</h2>
+
+<!-- STATS -->
+<div class="row">
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Total Students</h6>
+            <h2>{{ total_students }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Total Companies</h6>
+            <h2>{{ total_companies }}</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3">
+            <h6>Total Applications</h6>
+            <h2>{{ total_applications }}</h2>
+        </div>
+    </div>
+
+</div>
+
+<!-- CHART -->
+<div class="card p-4 mt-4">
+    <h5>Application Analytics</h5>
+    <canvas id="chart"></canvas>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+fetch('/admin/api/stats')   // ⚠️ include /admin if you used url_prefix
+.then(res => res.json())
+.then(data => {
+
+    const labels = Object.keys(data);
+    const values = Object.values(data);
+
+    new Chart(document.getElementById('chart'), {
+        type: 'pie',
+        data: {
+            labels: labels,
+            datasets: [{
+                data: values
+            }]
+        }
+    });
+});
+</script>
+
+{% endblock %}

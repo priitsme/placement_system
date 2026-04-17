@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block content %}
+<body>
+
+<h2 class="mb-4">Company Dashboard</h2>
+<div class="card p-3 mb-4">
+    <h5>Company Details</h5>
+    <p><strong>Name:</strong> {{ company.name }}</p>
+    <p><strong>Email:</strong> {{ company.email }}</p>
+    <p><strong>Status:</strong> {{ company.approval_status }}</p>
+    <p><strong>Website:</strong> {{ company.website or 'Not provided' }}</p>
+</div>
+
+<!-- STATS -->
+<div class="row mb-4">
+
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <h6>Total Drives</h6>
+            <h3>{{ drives|length }}</h3>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 text-center">
+            <h6>Total Applications</h6>
+            <h3>
+                {% set total = 0 %}
+                {% for d in drives %}
+                    {% set total = total + d[1] %}
+                {% endfor %}
+                {{ total }}
+            </h3>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- BUTTON -->
+<a href="{{ url_for('company.create_drive') }}" class="btn btn-primary mb-3">
+    + Create Drive
+</a>
+
+
+<!-- TABLE -->
+<div class="card p-3">
+    <table class="table">
+
+        <tr>
+            <th>Title</th>
+            <th>Status</th>
+            <th>Apps</th>
+            <th>Actions</th>
+        </tr>
+
+        {% for drive, count in drives %}
+        <tr>
+
+            <td>{{ drive.title }}</td>
+
+            <td>{{ drive.status }}</td>
+
+            <td>{{ count }}</td>
+
+            <td>
+            <a href="{{ url_for('company.view_applications', drive_id=drive.id) }}">View</a> |
+
+            {% if drive.status != 'Closed' %}
+            
+            <a href="{{ url_for('company.edit_drive', id=drive.id) }}">Edit</a>
+            
+            <a href="{{ url_for('company.delete_drive', id=drive.id) }}">Delete</a> |
+            <a href="{{ url_for('company.close_drive', id=drive.id) }}">Close</a>
+                     {% else %}
+        <span class="text-muted">Closed</span>
+    {% endif %}
+</td>
+
+        </tr>
+        {% endfor %}
+
+    </table>
+</div>
+</body>
+
+{% endblock %}

@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages[-1:] %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    <h2 class="mb-4">Applications for Drive</h2>
+
+    {% if applications %}
+
+    <table class="table table-bordered table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Student Name</th>
+                <th>Email</th>
+                <th>Resume</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for app, student in applications %}
+            <tr>
+
+                <!-- STUDENT INFO -->
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+
+                <!-- RESUME -->
+                <td>
+                    {% if student.resume %}
+                        <a href="{{ url_for('static', filename='resumes/' + student.resume) }}" target="_blank">
+                            View Resume
+                        </a>
+                    {% else %}
+                        No Resume
+                    {% endif %}
+                </td>
+
+                <!-- STATUS (DISPLAY ONLY) -->
+                <td>
+                    {% if app.status == 'Applied' %}
+                        <span class="text-muted">--</span>
+
+                    {% elif app.status == 'shortlisted' %}
+                        <span class="badge bg-primary">Shortlisted</span>
+
+                    {% elif app.status == 'approved' %}
+                        <span class="badge bg-success">Approved</span>
+
+                    {% elif app.status == 'rejected' %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+
+                <!-- ACTION (CONTROL ONLY) -->
+                <td>
+
+                    {% if app.status == 'Applied' %}
+                        
+                        <a href="{{ url_for('company.update_status', app_id=app.id, status='shortlisted') }}" 
+                           class="btn btn-warning btn-sm">
+                            Shortlist
+                        </a>
+
+                        <a href="{{ url_for('company.update_status', app_id=app.id, status='approved') }}" 
+                           class="btn btn-success btn-sm">
+                            Approve
+                        </a>
+
+                        <a href="{{ url_for('company.update_status', app_id=app.id, status='rejected') }}" 
+                           class="btn btn-danger btn-sm">
+                            Reject
+                        </a>
+
+                    {% elif app.status == 'Shortlisted' %}
+
+                        <a href="{{ url_for('company.update_status', app_id=app.id, status='approved') }}" 
+                           class="btn btn-success btn-sm">
+                            Approve
+                        </a>
+
+                        <a href="{{ url_for('company.update_status', app_id=app.id, status='rejected') }}" 
+                           class="btn btn-danger btn-sm">
+                            Reject
+                        </a>
+
+                    {% else %}
+                        <span class="text-muted">No Action</span>
+                    {% endif %}
+
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+        <div class="alert alert-info">
+            No applications found for this drive.
+        </div>
+    {% endif %}
+
+</div>
+
+{% endblock %}

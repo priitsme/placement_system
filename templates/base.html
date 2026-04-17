@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Placement Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: #f7f5f5;
+            margin: 0;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: lab(83.64% 0.69 0.23 / 0.908);
+            position: fixed;
+            padding: 20px;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar h4 {
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: #333;
+            margin-bottom: 10px;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover {
+            background: #f1f1f1;
+        }
+
+        .content {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h4 class="mb-3">Portal</h4>
+    <hr>
+
+    <!-- ADMIN -->
+    {% if session['role'] == 'admin' %}
+
+        <a href="{{ url_for('admin.dashboard') }}" class="nav-link">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('admin.companies_page') }}" class="nav-link">
+            Companies
+        </a>
+
+        <a href="{{ url_for('admin.students_page') }}" class="nav-link">
+            Students
+        </a>
+
+        <a href="{{ url_for('admin.drives_page') }}" class="nav-link">
+            Drives
+        </a>
+
+    {% endif %}
+
+    <!-- COMPANY -->
+{% if session['role'] == 'company' %}
+
+<a href="{{ url_for('company.profile') }}" class="nav-link">Profile</a>
+<a href="{{ url_for('company.dashboard') }}" class="nav-link">Dashboard</a>
+<a href="{{ url_for('company.create_drive') }}" class="nav-link">Create Drive</a>
+
+{% endif %}
+
+    <!-- STUDENT -->
+    {% if session['role'] == 'student' %}
+
+        <a href="{{ url_for('student.dashboard') }}" class="nav-link">Dashboard</a>
+        <a href="{{ url_for('student.profile') }}" class="nav-link">Profile</a>
+
+    {% endif %}
+
+    <hr>
+
+    <a href="{{ url_for('auth.logout') }}" class="nav-link text-danger">
+        Logout
+    </a>
+</div>
+
+<div class="content">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

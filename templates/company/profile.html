@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<body>
+     {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages[-1:] %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<h2 class="mb-4">Company Profile</h2>
+
+<div class="card p-4" style="max-width:600px;">
+
+    <!-- ================= PROFILE UPDATE ================= -->
+    <form method="POST">
+
+        <h5 class="mb-3">Edit Profile</h5>
+
+        <div class="mb-3">
+            <label>Company Name</label>
+            <input type="text" name="name" class="form-control"
+                   value="{{ company.name }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Email</label>
+            <input type="email" name="email" class="form-control"
+                   value="{{ company.email }}" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Description</label>
+            <textarea name="description" class="form-control" rows="3">
+{{ company.description or '' }}
+            </textarea>
+        </div>
+
+        <div class="mb-3">
+            <label>Website</label>
+            <input type="text" name="website" class="form-control"
+                   value="{{ company.website or '' }}">
+
+        <div class="mb-3">
+            <label>Approval Status</label>
+            <input type="text" class="form-control"
+                   value="{{ company.approval_status }}" disabled>
+        </div>
+
+        <div class="mb-3">
+            <label>Account Status</label>
+            <input type="text" class="form-control"
+                   value="{{ company.status }}" disabled>
+        </div>
+
+        <button type="submit" name="action" value="update_profile"
+                class="btn btn-primary">
+            Update Profile
+        </button>
+
+    </form>
+
+    <hr class="my-4">
+
+    <!-- ================= CHANGE PASSWORD ================= -->
+    <form method="POST">
+
+        <h5 class="mb-3">Change Password</h5>
+
+        <div class="mb-3">
+            <label>Current Password</label>
+            <input type="password" name="current_password"
+                   class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>New Password</label>
+            <input type="password" name="new_password"
+                   class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label>Confirm New Password</label>
+            <input type="password" name="confirm_password"
+                   class="form-control" required>
+        </div>
+
+        <button type="submit" name="action" value="change_password"
+                class="btn btn-warning">
+            Change Password
+        </button>
+
+    </form>
+
+</div>
+</body>
+
+{% endblock %}

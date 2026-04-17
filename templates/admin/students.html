@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block content %}
+<body>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages[-1:] %}
+      <div class="alert alert-{{ category }} alert-dismissible fade show">
+        {{ message }}
+        <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+<h2 class="mb-4">Students</h2>
+
+<div class="d-flex justify-content-between mb-3">
+
+    <div>
+        <a href="?student_view=active" class="btn btn-outline-primary btn-sm">Active</a>
+        <a href="?student_view=inactive" class="btn btn-outline-danger btn-sm">Inactive</a>
+        <a href="?student_view=all" class="btn btn-outline-dark btn-sm">All</a>
+    </div>
+
+    <form method="GET">
+        <input type="text" name="search_student" placeholder="Search student..."
+               class="form-control form-control-sm" style="width:200px;">
+    </form>
+
+</div>
+
+<div class="card p-3">
+    <table class="table table-hover">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for student in students %}
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+
+                <!-- STATUS -->
+                <td>
+                    <span class="badge 
+                        {% if student.status == 'Active' %}bg-success
+                        {% else %}bg-secondary
+                        {% endif %}">
+                        {{ student.status }}
+                    </span>
+                </td>
+
+                <!-- ACTION -->
+                <td>
+                    {% if student.status == 'Active' %}
+                        <a href="{{ url_for('admin.deactivate_student', id=student.id) }}"
+                           class="btn btn-sm btn-danger">
+                           Deactivate
+                        </a>
+                    {% else %}
+                        <a href="{{ url_for('admin.activate_student', id=student.id) }}"
+                           class="btn btn-sm btn-success">
+                           Activate
+                        </a>
+                    {% endif %}
+                </td>
+
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+</div>
+</body>
+
+{% endblock %}

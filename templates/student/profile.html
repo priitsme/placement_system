@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="mb-4">My Profile</h2>
+
+<div class="row">
+
+    <!-- ========================= -->
+    <!-- PROFILE DETAILS -->
+    <!-- ========================= -->
+    <div class="col-md-6">
+        <div class="card p-3 mb-4">
+            <h5>Edit Profile</h5>
+
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label>Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ student.name }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Email</label>
+                    <input type="email" name="email" class="form-control" value="{{ student.email }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label>Status</label>
+                    <select name="status" class="form-control">
+                        <option value="Active" {% if student.status == 'Active' %}selected{% endif %}>Active</option>
+                        <option value="Inactive" {% if student.status == 'Inactive' %}selected{% endif %}>Inactive</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary">Update Profile</button>
+
+            </form>
+        </div>
+    </div>
+
+
+    <!-- ========================= -->
+    <!-- RESUME SECTION -->
+    <!-- ========================= -->
+    <div class="col-md-6">
+        <div class="card p-3 mb-4">
+            <h5>Resume</h5>
+
+            {% if student.resume %}
+                <p>
+                    Current Resume:
+                    <a href="/{{ student.resume }}" target="_blank">View Resume</a>
+                </p>
+            {% else %}
+                <p class="text-muted">No resume uploaded.</p>
+            {% endif %}
+
+            <form action="{{ url_for('student.upload_resume') }}" method="POST" enctype="multipart/form-data">
+                <input type="file" name="resume" class="form-control mb-2" required>
+                <button class="btn btn-success btn-sm">Upload / Update Resume</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- ========================= -->
+<!-- PROFILE SUMMARY -->
+<!-- ========================= -->
+<div class="card p-3">
+    <h5>Profile Summary</h5>
+
+    <p><strong>Name:</strong> {{ student.name }}</p>
+    <p><strong>Email:</strong> {{ student.email }}</p>
+    <p><strong>Status:</strong> {{ student.status }}</p>
+
+    {% if student.resume %}
+        <p>
+            <strong>Resume:</strong>
+            <a href="/{{ student.resume }}" target="_blank">View</a>
+        </p>
+    {% endif %}
+</div>
+
+{% endblock %}

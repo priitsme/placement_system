@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Create Drive</h2>
+
+<form method="POST" class="card p-4">
+
+    <!-- TITLE -->
+    <div class="mb-3">
+        <input 
+            name="title" 
+            placeholder="Job Title"
+            class="form-control"
+            required minlength="3" maxlength="100"
+        >
+        <small class="text-muted">
+            Must be 3–100 characters. Example: "Software Engineer Intern"
+        </small>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <div class="mb-3">
+        <textarea 
+            name="description" 
+            placeholder="Description"
+            class="form-control"
+            required minlength="10"
+        ></textarea>
+        <small class="text-muted">
+            Minimum 10 characters. Describe role, responsibilities, etc.
+        </small>
+    </div>
+
+    <!-- ELIGIBILITY -->
+    <div class="mb-3">
+        <input 
+            name="eligibility" 
+            placeholder="Eligibility (e.g. CGPA > 7)"
+            class="form-control"
+            required
+        >
+        <small class="text-muted">
+            Mention CGPA, branches, skills required.
+        </small>
+    </div>
+
+    <!-- DEADLINE -->
+    <div class="mb-3">
+        <input 
+            type="date" 
+            name="deadline"
+            class="form-control"
+            required
+            min="{{ current_date }}"
+        >
+        <small class="text-muted">
+            Must be today or a future date.
+        </small>
+    </div>
+
+    <button class="btn btn-success">Create</button>
+
+</form>
+
+{% endblock %}

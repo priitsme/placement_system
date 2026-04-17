@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Signup</title>
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+        height: 100vh;
+        background: linear-gradient(135deg, #4F46E5, #7C3AED);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        padding: 40px;
+        border-radius: 16px;
+        width: 350px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .container h2 {
+        text-align: center;
+        margin-bottom: 25px;
+        color: #333;
+    }
+
+    .input-group {
+        position: relative;
+        margin-bottom: 20px;
+    }
+
+    .input-group input {
+        width: 100%;
+        padding: 12px 10px;
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        outline: none;
+        font-size: 14px;
+        transition: 0.3s;
+    }
+
+    .input-group label {
+        position: absolute;
+        top: 50%;
+        left: 12px;
+        transform: translateY(-50%);
+        background: white;
+        padding: 0 5px;
+        color: #777;
+        font-size: 13px;
+        pointer-events: none;
+        transition: 0.3s;
+    }
+
+    .input-group input:focus,
+    .input-group input:valid {
+        border-color: #4F46E5;
+    }
+
+    .input-group input:focus + label,
+    .input-group input:valid + label {
+        top: -8px;
+        font-size: 11px;
+        color: #4F46E5;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 12px;
+        background: #4F46E5;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background: #4338CA;
+    }
+
+    .footer {
+        text-align: center;
+        margin-top: 15px;
+        font-size: 13px;
+    }
+
+    .footer a {
+        color: #4F46E5;
+        text-decoration: none;
+        font-weight: bold;
+    }
+
+    .footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create Account</h2>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    {% for category, message in messages %}
+      <div class="alert alert-{{ category }} mt-2">
+        {{ message }}
+      </div>
+    {% endfor %}
+  {% endif %}
+{% endwith %}
+
+    <form method="POST" action="{{ url_for('auth.register_student') }}">
+        
+        <div class="input-group">
+            <input type="text" name="name" required>
+            <label>Full Name</label>
+        </div>
+
+        <div class="input-group">
+            <input type="email" name="email" required>
+            <label>Email</label>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="password" required>
+            <label>Password</label>
+        </div>
+
+        <div class="input-group">
+            <input type="password" name="confirm_password" required>
+            <label>Confirm Password</label>
+        </div>
+
+        <button type="submit" class="btn">Sign Up</button>
+        
+    </form>
+
+    <div class="footer">
+        Already have an account? <a href="/login">Login</a>
+    </div>
+</div>
+
+<script>
+    // Auto remove alerts after 3 seconds
+    setTimeout(() => {
+        document.querySelectorAll('.alert').forEach(el => {
+            el.style.transition = "opacity 0.5s ease";
+            el.style.opacity = "0";
+            setTimeout(() => el.remove(), 500);
+        });
+    }, 3000);
+</script>
+
+</body>
+</html>

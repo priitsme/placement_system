@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+
+{% block content %}
+<title>Manage Companies</title>
+<body>
+    <!-- FLASH -->
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages[-1:] %}
+          <div class="alert alert-{{ category }} alert-dismissible fade show">
+            {{ message }}
+            <button type="button" class="btn-close" onclick="this.parentElement.remove()"></button>
+          </div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+<h2 class="mb-4">Manage Companies</h2>
+
+<!-- FILTER + SEARCH -->
+<div class="d-flex justify-content-between mb-3">
+
+    <!-- FILTER -->
+    <div>
+        <a href="?company_view=pending"
+           class="btn btn-sm {% if company_view=='pending' %}btn-warning{% else %}btn-outline-warning{% endif %}">
+            Pending
+        </a>
+
+        <a href="?company_view=approved"
+           class="btn btn-sm {% if company_view=='approved' %}btn-success{% else %}btn-outline-success{% endif %}">
+            Approved
+        </a>
+
+        <a href="?company_view=rejected"
+           class="btn btn-sm {% if company_view=='rejected' %}btn-danger{% else %}btn-outline-danger{% endif %}">
+            Rejected
+        </a>
+
+        <a href="?company_view=all"
+           class="btn btn-sm {% if company_view=='all' %}btn-dark{% else %}btn-outline-dark{% endif %}">
+            All
+        </a>
+    </div>
+
+    <!-- SEARCH -->
+    <form method="GET" class="d-flex">
+        <input type="text" name="search_company" class="form-control form-control-sm me-2"
+               placeholder="Search company">
+        <button class="btn btn-sm btn-primary">Search</button>
+    </form>
+
+</div>
+
+<!-- TABLE -->
+<div class="card p-3">
+
+    {% if companies %}
+
+    <table class="table table-hover align-middle">
+
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Status</th>
+                <th style="width: 200px;">Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for company in companies %}
+            <tr>
+                <td>{{ company.name }}</td>
+                <td>{{ company.email }}</td>
+
+                <td>
+                    {% if company.approval_status == 'Pending' %}
+                        <span class="badge bg-warning">Pending</span>
+                    {% elif company.approval_status == 'Approved' %}
+                        <span class="badge bg-success">Approved</span>
+                    {% else %}
+                        <span class="badge bg-danger">Rejected</span>
+                    {% endif %}
+                </td>
+
+                <td>
+                    <a href="{{ url_for('admin.approve_company', id=company.id) }}"
+                       class="btn btn-success btn-sm">
+                       Approve
+                    </a>
+
+                    <a href="{{ url_for('admin.reject_company', id=company.id) }}"
+                       class="btn btn-danger btn-sm">
+                       Reject
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <!-- EMPTY STATE -->
+    <div class="text-center py-4">
+        <p class="text-muted">No companies found.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+</body>
+
+{% endblock %}
